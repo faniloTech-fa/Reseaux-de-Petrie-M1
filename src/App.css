@@ -1,0 +1,1007 @@
+/* ============================================================
+   RESET
+============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ============================================================
+   APP - Hauteur fixe sans scroll
+============================================================ */
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #172033;
+  background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.07), transparent 32%), #f4f7fb;
+  overflow: hidden;
+  font-family: "Google Sans", "Google Sans Text", Arial, sans-serif;
+  font-size: 15px;
+}
+
+/* ============================================================
+   HEADER - Réduit
+============================================================ */
+
+.topbar {
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e5e9f0;
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  color: #7a8496;
+  font-size: 18px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid #dcefe5;
+  border-radius: 20px;
+  background: #f0fdf6;
+  color: #087443;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.model-badge {
+  width: 48px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #2563eb;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* ============================================================
+   MAIN LAYOUT - Sidebar plus large
+============================================================ */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: calc(540px + 10cm) minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   SIDEBAR - Plus de place pour la lisibilité
+============================================================ */
+
+.sidebar {
+  padding: 16px 20px;
+  overflow-y: auto;
+  background: #f8fafc;
+  border-right: 1px solid #e4e8ef;
+  font-size: 16px;
+}
+
+.panel {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  background: white;
+  border: 1px solid #e4e8ef;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  font-size: 15px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panel-title.compact {
+  align-items: center;
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.panel-title span {
+  display: block;
+  margin-top: 2px;
+  color: #8a94a6;
+  font-size: 15px;
+}
+
+.panel-icon,
+.marking-symbol {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: #2563eb;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.count-badge {
+  padding: 4px 10px;
+  border-radius: 18px !important;
+  background: #f1f5f9;
+  color: #64748b !important;
+  font-size: 15px !important;
+  font-weight: 700;
+}
+
+/* ============================================================
+   VEHICLE INPUT - Plus grand
+============================================================ */
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.vehicle-input {
+  display: flex;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid #dce2ea;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.vehicle-input button {
+  width: 48px;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.vehicle-input button:hover {
+  background: #eaf0f8;
+}
+
+.vehicle-input input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: white;
+  text-align: center;
+  color: #172033;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   BUTTONS - Plus grand
+============================================================ */
+
+.control-buttons {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.primary-button,
+.secondary-button,
+.reset-button {
+  min-height: 42px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.reset-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button {
+  border: 0;
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.primary-button.active {
+  background: #0f766e;
+}
+
+.secondary-button {
+  border: 1px solid #dbe3ef;
+  background: white;
+  color: #334155;
+}
+
+.reset-button {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.secondary-button:disabled,
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   SPEED - Plus grand
+============================================================ */
+
+.speed-control {
+  margin-top: 12px;
+}
+
+.speed-control > div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #7a8495;
+  font-size: 15px;
+}
+
+.speed-control strong {
+  color: #334155;
+}
+
+.speed-control input {
+  width: 100%;
+  accent-color: #2563eb;
+}
+
+/* ============================================================
+   MARKING - Plus grand
+============================================================ */
+
+.marking-box {
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #f7f9fc;
+  color: #2563eb;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   PLACE LIST - Plus grand
+============================================================ */
+
+.place-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.place-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  transition: background 0.15s ease;
+}
+
+.place-row:hover {
+  background: #f0f5fb;
+}
+
+.place-mini {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid #2563eb;
+  border-radius: 50%;
+  background: white;
+  color: #2563eb;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.place-mini.resource {
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+.place-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.place-info strong {
+  display: block;
+  color: #334155;
+  font-size: 18px;
+}
+
+.place-info small {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  color: #94a0b1;
+  font-size: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.place-value {
+  min-width: 32px;
+  text-align: right;
+  color: #2563eb;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ============================================================
+   TRANSITIONS LIST - Plus grand
+============================================================ */
+
+.transition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.transition-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.15s ease;
+}
+
+.transition-row.can-fire {
+  background: #f0fdf7;
+  border-color: #d5f2e4;
+  color: #176b4a;
+}
+
+.transition-row.can-fire:hover {
+  background: #e5f9ef;
+  transform: translateX(2px);
+}
+
+.transition-row.cannot-fire {
+  background: #f8fafc;
+  color: #a1a9b5;
+  cursor: not-allowed;
+}
+
+.transition-mini {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.cannot-fire .transition-mini {
+  background: #cbd5e1;
+}
+
+.transition-state {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   HISTORY - Plus grand
+============================================================ */
+
+.empty-history {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #94a0b1;
+  text-align: center;
+  font-size: 15px;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f8fafc;
+  font-size: 15px;
+}
+
+.history-row span {
+  color: #94a0b1;
+}
+
+.history-row strong {
+  color: #2563eb;
+}
+
+/* ============================================================
+   WORKSPACE - Compact
+============================================================ */
+
+.workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  color: #2563eb;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.workspace-header h2 {
+  margin: 3px 0 0;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.workspace-header p {
+  margin: 3px 0 0;
+  color: #7b8698;
+  font-size: 18px;
+}
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid #dce5ef;
+  border-radius: 18px;
+  background: white;
+  color: #64748b;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.live-badge span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+/* ============================================================
+   CANVAS - Hauteur réduite
+============================================================ */
+
+.canvas-wrapper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #dfe5ed;
+  border-radius: 12px;
+  background: linear-gradient(rgba(37, 99, 235, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.025) 1px, transparent 1px),
+    white;
+  background-size: 20px 20px, 20px 20px, auto;
+  box-shadow: inset 0 0 30px rgba(15, 23, 42, 0.025);
+}
+
+.canvas-toolbar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(8px);
+  color: #94a0b1;
+  font-size: 18px;
+}
+
+.canvas-toolbar strong {
+  color: #64748b;
+}
+
+/* ============================================================
+   SVG - Ajusté
+============================================================ */
+
+.rdp-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  user-select: none;
+}
+
+.diagram-title {
+  fill: #334155;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.diagram-subtitle {
+  fill: #94a3b8;
+  font-size: 15px;
+}
+
+/* ============================================================
+   PLACES SVG - Réduit
+============================================================ */
+
+.place-group {
+  cursor: grab;
+}
+
+.place-group:active {
+  cursor: grabbing;
+}
+
+.place-shadow {
+  fill: rgba(15, 23, 42, 0.07);
+}
+
+.place-circle {
+  stroke-width: 2;
+  filter: url(#shadow);
+}
+
+.vehicle-place {
+  fill: #ffffff;
+  stroke: #2563eb;
+}
+
+.resource-place {
+  fill: #f0fdfa;
+  stroke: #0f766e;
+}
+
+.place-inner {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.18);
+  stroke-width: 1;
+}
+
+.place-group:hover .place-circle {
+  stroke-width: 3;
+}
+
+.place-group.selected .place-circle {
+  stroke: #7c3aed;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px rgba(124, 58, 237, 0.25));
+}
+
+.node-id {
+  fill: #1e293b;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.node-name {
+  fill: #64748b;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+/* ============================================================
+   TOKENS - Réduit
+============================================================ */
+
+.vehicle-token {
+  fill: #2563eb;
+  stroke: white;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 1px 2px rgba(37, 99, 235, 0.2));
+}
+
+.token-car {
+  fill: white;
+}
+
+.token-count {
+  fill: #1e293b;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.resource-token {
+  fill: #0f766e;
+  stroke: white;
+  stroke-width: 2;
+  filter: drop-shadow(0 1px 3px rgba(15, 118, 110, 0.25));
+}
+
+.more-token {
+  fill: #2563eb;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ============================================================
+   TRANSITIONS SVG - Horizontal
+============================================================ */
+
+.transition-group {
+  cursor: grab;
+}
+
+.transition-group:active {
+  cursor: grabbing;
+}
+
+.transition-rect {
+  fill: #cbd5e1;
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+  transition: fill 0.2s ease, stroke 0.2s ease, filter 0.2s ease;
+}
+
+.transition-group.enabled .transition-rect {
+  fill: #2563eb;
+  stroke: #1d4ed8;
+}
+
+.transition-group.enabled:hover .transition-rect {
+  fill: #1d4ed8;
+  filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.28));
+}
+
+.transition-group.disabled {
+  cursor: grab;
+  opacity: 0.72;
+}
+
+.transition-group.running .transition-rect {
+  fill: #0f766e;
+  stroke: #0f766e;
+  filter: drop-shadow(0 0 12px rgba(15, 118, 110, 0.45));
+  animation: transitionPulse 0.35s ease;
+}
+
+/* Animation pour rectangle horizontal */
+@keyframes transitionPulse {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.15);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.transition-label {
+  fill: #64748b;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.transition-status {
+  fill: #cbd5e1;
+}
+
+.enabled .transition-status {
+  fill: #10b981;
+  filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.5));
+}
+
+/* ============================================================
+   ARCS
+============================================================ */
+
+.arc {
+  stroke: #64748b;
+  stroke-width: 1.8;
+  fill: none;
+  pointer-events: none;
+}
+
+.resource-arc {
+  stroke: #0f766e;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.arrow-marker {
+  fill: #64748b;
+}
+
+.resource-marker {
+  fill: #0f766e;
+}
+
+/* ============================================================
+   LEGEND - Compact
+============================================================ */
+
+.diagram-legend {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px;
+  border: 1px solid #e5eaf0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #7b8698;
+  font-size: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.diagram-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-place {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border: 1.5px solid #2563eb;
+  border-radius: 50%;
+}
+
+.legend-transition {
+  width: 16px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 2px;
+  background: #2563eb;
+}
+
+.legend-token {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.legend-resource {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border: 1.5px solid #0f766e;
+  border-radius: 50%;
+}
+
+/* ============================================================
+   FOOTER STATS - Compact
+============================================================ */
+
+.workspace-footer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.footer-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid #e4e9f0;
+  border-radius: 8px;
+  background: white;
+}
+
+.footer-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #eef4ff;
+  font-size: 20px;
+}
+
+.footer-stat small {
+  display: block;
+  color: #94a0b1;
+  font-size: 18px;
+}
+
+.footer-stat strong {
+  display: block;
+  margin-top: 1px;
+  color: #334155;
+  font-size: 22px;
+}
+
+/* ============================================================
+   SIDEBAR - Texte agrandi
+============================================================ */
+
+.sidebar .panel,
+.sidebar .panel-title span,
+.sidebar .field-label,
+.sidebar .speed-control > div,
+.sidebar .marking-box,
+.sidebar .place-mini,
+.sidebar .place-info strong,
+.sidebar .place-info small,
+.sidebar .transition-row,
+.sidebar .transition-mini,
+.sidebar .transition-state,
+.sidebar .empty-history,
+.sidebar .history-row {
+  font-size: 18px;
+}
+
+.sidebar .count-badge {
+  font-size: 18px !important;
+}
+
+.sidebar .panel-icon,
+.sidebar .marking-symbol {
+  font-size: 18px;
+}
+
+.sidebar .vehicle-input button,
+.sidebar .vehicle-input input,
+.sidebar .primary-button,
+.sidebar .secondary-button,
+.sidebar .reset-button {
+  font-size: 18px;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1100px) {
+  .main-layout {
+    grid-template-columns: calc(460px + 10cm) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #e4e8ef;
+    max-height: 50vh;
+  }
+  .topbar {
+    padding: 0 12px;
+  }
+  .system-status {
+    display: none;
+  }
+  .workspace-footer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
